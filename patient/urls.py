@@ -22,4 +22,9 @@ from patient import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('index/', views.index, name='index'), #this allows the patient app to have its own home page at the URL /index/
+    path('login/', views.login, name='login'), #this allows the patient app to have its own login page at the URL /login/
+    path('dashboard/', views.dashboard, name='dashboard'), #this allows the patient app to have its own dashboard page at the URL /dashboard/
+    path('bookappointment/', views.bookappointment, name='bookappointment'), #this allows the patient app to have its own book appointment page at the URL /bookappointment/
+    path('profile/', views.profile, name='profile'), #this allows the patient app to have its own profile page at the URL /profile/
+
 ]

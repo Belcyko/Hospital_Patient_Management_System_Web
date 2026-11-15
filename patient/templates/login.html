@@ -1,0 +1,21 @@
+{% extends 'base.html' %} <!--this is the base template that provides the overall structure for all pages in the application. It includes the HTML boilerplate, header, and footer elements that are common across multiple pages. -->
+{% load static %} 
+{% block title %}Login{% endblock %} <!--this sets the title of the page to "Login" -->
+{% block content %} <!--this block contains the main content for the login page --> 
+       
+    <h2>Login Form</h2> <!--this is the login page for the patient portal. Users can enter their username and password to access their account. -->
+    <img src="{% static 'images/kumarsu6745-doctor-10217214_1920.jpg' %}" alt="Doctor">
+    <form method="post"> <!--this form uses the POST method to securely send the user's login credentials to the server for authentication. -->
+        {% csrf_token %} <!--this is a Django template tag that generates a CSRF token to protect against Cross-Site Request Forgery attacks. It ensures that the form submission is coming from the authenticated user and not from a malicious source. -->
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <br><br> <!--this line adds a line break for better spacing between the username and password fields in the form. -->
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <br><br>
+        <button type="submit">Login</button>
+    </form>
+
+
+
+   {% endblock %} <!--this ends the content block -->

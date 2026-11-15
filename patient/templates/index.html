@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient Registration Form</title>
-</head>
-<body>
-    <h2>Register Here</h2>
-</body>
-</html>
+{% extends 'base.html' %} <!--this is the base template that provides the overall structure for all pages in the application. It includes the HTML boilerplate, header, and footer elements that are common across multiple pages. -->
+{% block title %}Register{% endblock %} <!--this sets the title of the page to "Register" -->
+{% load static %} <!--this is a Django template tag that allows you to use static files such as images, CSS, and JavaScript in your templates. It enables you to reference these files using the static template tag, which generates the correct URL for the static file based on your project's settings. -->
+{% block content %} <!--this block contains the main content for the registration page -->
+    
+    <h2>Register here</h2>
+    <img src="{% static 'images/ayajiw-doctor-10215165_1920.png' %}" alt="">
+    <form action="" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Register</button>
+    </form>
+{% endblock %} <!--this ends the content block -->
