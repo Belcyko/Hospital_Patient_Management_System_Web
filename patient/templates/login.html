@@ -1,21 +1,147 @@
-{% extends 'base.html' %} <!--this is the base template that provides the overall structure for all pages in the application. It includes the HTML boilerplate, header, and footer elements that are common across multiple pages. -->
-{% load static %} 
-{% block title %}Login{% endblock %} <!--this sets the title of the page to "Login" -->
-{% block content %} <!--this block contains the main content for the login page --> 
-       
-    <h2>Login Form</h2> <!--this is the login page for the patient portal. Users can enter their username and password to access their account. -->
-    <img src="{% static 'images/kumarsu6745-doctor-10217214_1920.jpg' %}" alt="Doctor">
-    <form method="post"> <!--this form uses the POST method to securely send the user's login credentials to the server for authentication. -->
-        {% csrf_token %} <!--this is a Django template tag that generates a CSRF token to protect against Cross-Site Request Forgery attacks. It ensures that the form submission is coming from the authenticated user and not from a malicious source. -->
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required>
-        <br><br> <!--this line adds a line break for better spacing between the username and password fields in the form. -->
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
-        <br><br>
-        <button type="submit">Login</button>
-    </form>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MediCare Hospital Management</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .auth-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: none;
+            overflow: hidden;
+            width: 100%;
+            max-width: 440px;
+        }
+        .auth-header {
+            background: #172b4d;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .auth-header h3 {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .auth-body {
+            padding: 35px 30px;
+        }
+        .form-control {
+            border-radius: 8px;
+            padding: 12px 15px;
+        }
+        .form-control:focus {
+            border-color: #2455a4;
+            box-shadow: 0 0 0 0.25rem rgba(36, 85, 164, 0.15);
+        }
+        .input-group-text {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            color: #64748b;
+        }
+        .btn-auth {
+            background: #172b4d;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .btn-auth:hover {
+            background: #2455a4;
+            color: white;
+        }
+    </style>
+</head>
+<body>
 
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-5">
+            
+            <div class="card auth-card">
+                <!-- Header with Medicare Branding -->
+                <div class="auth-header">
+                    <h3>
+                        <i class="bi bi-heart-pulse-fill text-info me-2"></i>MediCare
+                    </h3>
+                    <p class="text-light-50 mb-0 small opacity-75">Hospital Management System</p>
+                </div>
 
+                <!-- Form Body -->
+                <div class="auth-body">
+                    <h5 class="fw-bold mb-1 text-dark">Sign In</h5>
+                    <p class="text-muted small mb-4">Enter your credentials to access your account</p>
 
-   {% endblock %} <!--this ends the content block -->
+                    <!-- Alert messages -->
+                    {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show py-2" role="alert">
+                            <small>{{ message }}</small>
+                            <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post" action="{% url 'login' %}">
+                        {% csrf_token %}
+
+                        <!-- Username -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-secondary">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                {{ form.username }}
+                            </div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold text-secondary">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                {{ form.password }}
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-auth w-100 mb-3 shadow-sm">
+                            <i class="bi bi-box-arrow-in-right me-2"></i> Login to Portal
+                        </button>
+                    </form>
+
+                    <!-- Register Link -->
+                    <div class="text-center mt-3 pt-3 border-top">
+                        <small class="text-muted">Don't have an account?</small>
+                        <a href="{% url 'index' %}" class="small text-decoration-none fw-bold ms-1 text-primary">
+                            Create Account
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Footer -->
+            <p class="text-center text-muted small mt-4">
+                © 2026 MediCare Hospital Management System
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

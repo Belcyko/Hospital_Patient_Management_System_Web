@@ -4,6 +4,14 @@
 {% block content %} <!--this block contains the main content for the registration page -->
     
     <h2>Profile</h2>
+    #this page needs to display the user's profile information, such as their name, email, and other relevant details. You can use Django template tags to access the user's data and display it in a structured format. For example, you can use {{ user.username }} to display the username of the logged-in user ait also needs to include a table showing the users details for example if it's a doctor or so.
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }}!</p>
+        <p>Email: {{ user.email }}</p>
+        <!-- Add more profile details as needed -->
+    {% else %}
+        <p>Please log in to view your profile.</p>
+    {% endif %}
    
 
     
